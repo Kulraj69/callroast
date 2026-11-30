@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CallRoast: redact on-device, roast in the cloud</title>
+  <meta name="description" content="Paste a call transcript. Gemini Nano scrubs the private bits in your browser. Gemini in the cloud roasts only the scrubbed version. Built with Firebase AI Logic hybrid inference." />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="logo">🔥 CallRoast</div>
+    <div class="tag">redact on-device · roast in the cloud</div>
+    <div id="env" class="env" title="Detected in your browser">checking browser…</div>
+  </header>
+
+  <main>
+    <section class="panel input">
+      <h2>1 · Drop a call</h2>
+      <div class="samples">
+        <button data-sample="sales" class="chip">Sales call</button>
+        <button data-sample="support" class="chip">Support call</button>
+        <button data-sample="collections" class="chip">Collections call</button>
+      </div>
+      <textarea id="transcript" spellcheck="false" placeholder="Paste a call transcript here. Real names, phone numbers and emails are fine: they get scrubbed before anything leaves this tab."></textarea>
+      <div class="row">
+        <label>Heat
+          <select id="heat">
+            <option value="gentle">Gentle</option>
+            <option value="medium" selected>Medium</option>
+            <option value="extra">Extra spicy</option>
+          </select>
+        </label>
+        <label class="chk"><input type="checkbox" id="offline" /> Pretend cloud is down</label>
+        <button id="go" class="go">Roast this call</button>
+      </div>
+      <p class="small" id="status">Idle.</p>
+    </section>
+
+    <section class="panel privacy">
+      <h2>2 · What stayed here</h2>
+      <div class="meter">
+        <div><span id="m-found">0</span><small>private items found</small></div>
+        <div><span id="m-local">0</span><small>chars kept local</small></div>
+        <div><span id="m-sent">0</span><small>chars sent to cloud</small></div>
+        <div><span id="m-redactor">-</span><small>redactor</small></div>
+      </div>
+      <h3>What the cloud saw</h3>
+      <pre id="sent-preview" class="preview">Nothing yet.</pre>
+    </section>
+
+    <section class="panel output" id="out" hidden>
+      <h2>3 · The roast</h2>
+      <div class="badge-row">
+        <span id="path-badge" class="badge">-</span>
+        <span id="latency" class="small"></span>
+      </div>
+      <div class="card" id="card">
+        <div class="headline" id="headline"></div>
+        <div class="scores" id="scores"></div>
+        <blockquote id="roast"></blockquote>
+        <h3>Real coaching (no jokes)</h3>
+        <ul id="coach"></ul>
+        <div class="award" id="award"></div>
+      </div>
+      <button id="copy" class="chip">Copy roast card</button>
+    </section>
+  </main>
+
+  <footer>
+    <span>Built for #BuildHybridAI 2026 with Firebase AI Logic hybrid inference. MIT licensed.</span>
+  </footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
