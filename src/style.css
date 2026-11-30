@@ -1,0 +1,10 @@
+:root{--bg:#0f1115;--card:#181b22;--ink:#f2f3f5;--mut:#8b93a1;--hot:#ff5a36;--ok:#3ddc97;--line:#2a2f3a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main,header{max-width:880px;margin:0 auto;padding:16px}
+textarea{width:100%;min-height:200px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+button{background:var(--hot);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer}
+button.alt{background:var(--line)}
+.meter,.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--line)}
+.badge.on_device{background:var(--ok);color:#000}.badge.in_cloud{background:#5b8def}
+pre{white-space:pre-wrap;color:var(--mut)}
