@@ -1,0 +1,10 @@
+{
+  "name": "callroast",
+  "version": "1.0.0",
+  "description": "CallRoast: redact a call on-device, roast it in the cloud. Built with Firebase AI Logic hybrid inference.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview", "test": "node test/unit.mjs" },
+  "dependencies": { "firebase": "^13.4.0" },
+  "devDependencies": { "vite": "^7.0.0" }
+}
